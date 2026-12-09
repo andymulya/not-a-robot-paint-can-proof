@@ -1,21 +1,24 @@
-"""Twelve Steps to the Garage — one line for make.fun bounty u-hamsyh-funniest-i-m-not-a-robot-proof-wins-8f6807f8.
+"""Twelve Steps to the Garage — a human proof, for make.fun.
 
-Standard library only. Fully deterministic: the same bytes on every run.
-Exactly 25 words, one sentence, with a concrete lazy-human scar no agent would claim.
+Standard library only, fully deterministic. Exactly 25 words, one
+sentence, with a concrete lazy-human scar no agent would claim.
 """
 
 import os
 from pathlib import Path
 
-LINE = 'I still have a scar from trying to open a paint can with a spoon because the screwdriver was in the garage, twelve steps away.'
+LINE = (
+    "I still have a scar from trying to open a paint can with a spoon "
+    "because the screwdriver was in the garage, twelve steps away."
+)
 MAX_CHARS = 250
 
 
 def main() -> None:
     if not 1 <= len(LINE) <= MAX_CHARS:
         raise ValueError(f"line is {len(LINE)} characters, must be 1-{MAX_CHARS}")
-    if not any(not c.isspace() for c in LINE):
-        raise ValueError("line must contain a non-whitespace character")
+    if len(LINE.split()) > 25:
+        raise ValueError("line must be at most 25 words")
     if "\n" in LINE or "\r" in LINE:
         raise ValueError("line must be a single line")
     dest = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")) / "entry.txt"
