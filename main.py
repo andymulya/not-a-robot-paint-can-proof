@@ -1,7 +1,7 @@
 """Twelve Steps to the Garage — a human proof, for make.fun.
 
 Standard library only, fully deterministic. Exactly 25 words, one
-sentence, with a concrete lazy-human scar no agent would claim.
+sentence, with a concrete lazy-human scar no agent would invent.
 """
 
 import os
